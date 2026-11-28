@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Itinerary Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Login / Sign Up Screen -->
+  <div id="authScreen" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">✈️</div>
+        <h2>Travel Itinerary Planner</h2>
+        <p>Sign in to plan your dream trips & manage budgets</p>
+      </div>
+
+      <form id="loginForm">
+        <label>Your Name</label>
+        <input type="text" id="loginName" placeholder="e.g., Sakthi Priya" required />
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="e.g., sakthi@college.edu" required />
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required />
+
+        <button type="submit" class="btn-blue full-btn" style="margin-top: 6px; padding: 11px;">
+          🚀 Login to Dashboard →
+        </button>
+      </form>
+      <p class="auth-note">Demo Mode: Enter any name, email & password to enter</p>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-icon">✈️</div>
+        <div>
+          <strong>Travel</strong>
+          <span>Itinerary Planner</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+          <span>🏠</span> Dashboard
+        </button>
+        <button class="nav-btn" data-view="trips" onclick="switchView('trips')">
+          <span>🧳</span> My Trips
+        </button>
+        <button class="nav-btn" data-view="plan" onclick="switchView('plan')">
+          <span>🧭</span> Plan New Trip
+        </button>
+        <button class="nav-btn" data-view="budget" onclick="switchView('budget')">
+          <span>💰</span> Budget Planner
+        </button>
+        <button class="nav-btn" data-view="profile" onclick="switchView('profile')">
+          <span>👤</span> Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-btn logout-btn" onclick=" logoutUser()">
+          <span>↪️</span> Logout
+        </button>
+        <div class="sketch-quote">
+          <em>Explore The World</em>
+          <div class="mountain-line">^  /\  /\  ^</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar no-print">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="topSearchInput" placeholder="Search destinations..." />
+        </div>
+
+        <div class="topbar-right">
+          <button class="bell-btn" title="Upcoming trip reminder" onclick="jumpToSelectedTrip()">
+            🔔<span class="bell-dot">1</span>
+          </button>
+          <div class="user-chip">
+            <div class="avatar">SP</div>
+            <span>Sakthi Priya ▾</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard">
+          <!-- Hero Banner -->
+          <div class="hero-banner no-print">
+            <div class="hero-overlay">
+              <h1>Plan Your <span>Dream</span> Trip</h1>
+              <p>Create your travel itinerary, manage budget, and explore the world effortlessly!</p>
+              <button class="btn-blue" onclick="focusPlanForm()">✈️ Plan Your Trip →</button>
+            </div>
+            <div class="hero-tag">Travel More<br />Worry Less</div>
+          </div>
+
+          <!-- 3-Column Row -->
+          <div class="grid-3">
+            <!-- Upcoming Trip Card -->
+            <div class="panel upcoming-card">
+              <div class="panel-head">
+                <h3>📅 Upcoming Trip</h3>
+                <a href="#" class="link-blue" onclick="switchView('trips'); return false;">View All →</a>
+              </div>
+
+              <div id="upcomingTripContent"></div>
+            </div>
+
+            <!-- Plan a New Trip Form -->
+            <div class="panel no-print" id="planFormCard">
+              <div class="panel-head">
+                <h3 id="tripFormTitle">✈️ Plan a New Trip</h3>
+              </div>
+
+              <form id="tripForm">
+                <input type="hidden" id="editTripId" />
+
+                <label>Destination</label>
+                <div class="input-icon">
+                  <span>📍</span>
+                  <input type="text" id="tripDestination" placeholder="Enter destination..." required />
+                </div>
+
+                <label>Trip Title</label>
+                <input type="text" id="tripTitle" placeholder="e.g., Ooty Weekend Getaway" required />
+
+                <div class="row-2">
+                  <div>
+                    <label>Start Date</label>
+                    <input type="date" id="startDate" required />
+                  </div>
+                  <div>
+                    <label>End Date</label>
+                    <input type="date" id="endDate" required />
+                  </div>
+                </div>
+
+                <label>Number of Travellers</label>
+                <select id="travellersCount">
+                  <option value="1">1 Person</option>
+                  <option value="2">2 Travellers</option>
+                  <option value="3">3 Travellers</option>
+                  <option value="4">4 Travellers</option>
+                  <option value="5+">5+ Group</option>
+                </select>
+
+                <label>Budget (₹)</label>
+                <div class="input-icon">
+                  <span>₹</span>
+                  <input type="number" id="totalBudget" placeholder="Enter budget amount..." min="0" required />
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" id="tripSubmitBtn" class="btn-blue full-btn">➤ Create Trip</button>
+                  <button type="button" id="cancelEditTripBtn" class="btn-gray hidden">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Popular Destinations -->
+            <div class="panel no-print">
+              <div class="panel-head">
+                <h3>⭐ Popular Destinations</h3>
+                <a href="#" class="link-blue" onclick="switchView('trips'); return false;">View All →</a>
+              </div>
+
+              <div class="dest-grid">
+                <div class="dest-card dest-kodaikanal" onclick="quickFillDestination('Kodaikanal, Tamil Nadu', 'Kodaikanal Hills Escape', 14000)">
+                  <span>📍 Kodaikanal</span>
+                </div>
+                <div class="dest-card dest-goa" onclick="quickFillDestination('Goa, India', 'Goa Beach & Heritage Getaway', 18000)">
+                  <span>📍 Goa</span>
+                </div>
+                <div class="dest-card dest-madurai" onclick="quickFillDestination('Madurai, Tamil Nadu', 'Madurai Temple & Heritage Trip', 10000)">
+                  <span>📍 Madurai</span>
+                </div>
+                <div class="dest-card dest-munnar" onclick="quickFillDestination('Munnar, Kerala', 'Munnar Tea Gardens Trip', 15000)">
+                  <span>📍 Munnar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Quick Bar -->
+          <div class="quick-bar no-print">
+            <button class="quick-item" onclick="switchView('trips')">🌐 <span>Explore Destinations</span></button>
+            <button class="quick-item" onclick="switchView('budget')">👛 <span>Manage Budget</span></button>
+            <button class="quick-item" onclick="jumpToSelectedTrip()">📅 <span>Organize Schedule</span></button>
+            <button class="quick-item" onclick="toggleTravelTips()">📍 <span>Get Travel Tips</span></button>
+          </div>
+
+          <div id="travelTipsBox" class="panel tips-box hidden no-print">
+            <h4>💡 Quick Travel Tips</h4>
+            <ul>
+              <li>Book hill-station/coastal stays early during peak weekend dates.</li>
+              <li>Keep digital + physical copies of ID cards and hotel bookings.</li>
+              <li>Log every activity cost right away so your budget bar stays accurate.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ALL TRIPS LIST VIEW -->
+        <section id="view-trips" class="hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>🧳 All Saved Trips</h3>
+              <button class="btn-blue" onclick="switchView('dashboard'); focusPlanForm();">+ New Trip</button>
+            </div>
+            <div id="allTripsGrid" class="trips-cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- SELECTED TRIP WORKSPACE (Activities, Budget, Checklist, PDF) -->
+        <section id="tripWorkspace" class="panel workspace-panel">
+          <div class="workspace-header">
+            <div>
+              <span class="pill-badge">Active Trip Planner</span>
+              <h2 id="wsTitle">Select a trip to manage itinerary</h2>
+              <p id="wsMeta" class="muted"></p>
+            </div>
+            <div class="ws-actions no-print">
+              <button class="btn-gray" onclick="window.print()">🖨️ Export PDF</button>
+              <button class="btn-blue" id="wsEditBtn" onclick="editCurrentTrip()">✏️ Edit Trip</button>
+              <button class="btn-red" id="wsDeleteBtn" onclick="deleteCurrentTrip()">🗑️ Delete</button>
+            </div>
+          </div>
+
+          <!-- Budget Summary + Category Breakdown -->
+          <div id="budgetSection" class="budget-block">
+            <div class="budget-cards">
+              <div class="b-stat">
+                <span>Planned Budget</span>
+                <strong id="bPlanned">₹0</strong>
+              </div>
+              <div class="b-stat">
+                <span>Total Spent</span>
+                <strong id="bSpent">₹0</strong>
+              </div>
+              <div class="b-stat">
+                <span>Remaining</span>
+                <strong id="bRemaining">₹0</strong>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="bProgressFill" class="progress-fill"></div>
+            </div>
+            <p id="bAlert" class="alert-text hidden">⚠️ Budget exceeded! Consider adjusting activity costs.</p>
+
+            <div id="categoryBreakdown" class="cat-row"></div>
+          </div>
+
+          <!-- Day-by-Day Activity Form & Schedule -->
+          <div class="two-col-workspace">
+            <div>
+              <h3 id="actHeading" class="sub-heading">➕ Add Day-by-Day Activity</h3>
+              <form id="activityForm" class="mini-form no-print">
+                <input type="hidden" id="editActId" />
+                <div class="row-2">
+                  <div>
+                    <label>Day #</label>
+                    <input type="number" id="actDay" min="1" placeholder="1" required />
+                  </div>
+                  <div>
+                    <label>Category</label>
+                    <select id="actCategory">
+                      <option value="Sightseeing">Sightseeing</option>
+                      <option value="Travel">Travel</option>
+                      <option value="Stay">Stay</option>
+                      <option value="Food">Food</option>
+                      <option value="Shopping">Shopping</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label>Activity Title</label>
+                <input type="text" id="actTitle" placeholder="e.g., Doddabetta Peak" required />
+
+                <div class="row-2">
+                  <div>
+                    <label>Time</label>
+                    <input type="time" id="actTime" />
+                  </div>
+                  <div>
+                    <label>Cost (₹)</label>
+                    <input type="number" id="actCost" min="0" placeholder="0" />
+                  </div>
+                </div>
+
+                <label>Notes</label>
+                <input type="text" id="actNotes" placeholder="Optional notes..." />
+
+                <div class="btn-row">
+                  <button type="submit" id="actSubmitBtn" class="btn-blue full-btn">+ Add Activity</button>
+                  <button type="button" id="cancelEditActBtn" class="btn-gray hidden">Cancel</button>
+                </div>
+              </form>
+
+              <h3 class="sub-heading" style="margin-top: 22px;">🎒 Packing Checklist</h3>
+              <form id="checklistForm" class="inline-add no-print">
+                <input type="text" id="checklistInput" placeholder="Add packing item..." required />
+                <button type="submit" class="btn-blue">Add</button>
+              </form>
+              <div id="checklistBox" class="checklist-list"></div>
+            </div>
+
+            <div>
+              <h3 class="sub-heading">🗓️ Day-by-Day Itinerary</h3>
+              <div id="scheduleBox" class="schedule-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="view-profile" class="panel hidden">
+          <h3>👤 Traveller Profile</h3>
+          <p class="muted" style="margin-top: 6px;">Name: Sakthi Priya • Default Currency: INR (₹) • Storage: MongoDB with JSON Fallback</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
